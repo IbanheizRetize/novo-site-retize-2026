@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Toaster, toast } from "sonner"
 import { ConsultantsLink } from "@/components/plano-de-jogo/consultants-link"
+import { TermsBody } from "@/components/plano-de-jogo/terms-body"
 import { maskCnpj, maskPhone, onlyDigits } from "@/lib/plano/masks"
 import { deviceFingerprint } from "@/lib/plano/fingerprint"
 import {
@@ -13,41 +14,6 @@ import {
   trackFunnelTermsAccept,
   trackFunnelTermsRead,
 } from "@/lib/gtag"
-
-const TERMS_SECTIONS: Array<{ title: string; body: string }> = [
-  {
-    title: "1. Objeto",
-    body: "Estes termos regem a adesão da agência ao programa Plano de Jogo 2027 da Retize, que permite antecipar investimentos de mídia dos seus anunciantes, convertendo-os em créditos para utilização em projetos de mídia e ativações no esporte ao longo de 2027.",
-  },
-  {
-    title: "2. Adesão",
-    body: "A adesão é gratuita e não implica contratação de investimento. O aporte financeiro é feito posteriormente, em condições comerciais específicas. A adesão depende do aceite explícito destes termos pelo responsável da agência.",
-  },
-  {
-    title: "3. Investimento e créditos",
-    body: "O modelo é pré-pago. Os recursos aportados são convertidos em créditos vinculados ao respectivo anunciante e não são transferíveis livremente entre anunciantes. Condições de aporte inicial, recarga e investimento mínimo por campanha seguem a tabela vigente do programa.",
-  },
-  {
-    title: "4. Bonificações",
-    body: "A bonificação promocional de lançamento e a Bonificação por Volume (BV) da agência são condições comerciais distintas e não se confundem com o saldo de créditos de mídia. A bonificação de lançamento é temporária e a BV é apurada pelo investimento financeiro acumulado.",
-  },
-  {
-    title: "5. Validade",
-    body: "Para os aportes de lançamento, aplicam-se as regras de validade e redução progressiva dos créditos conforme os marcos de 31/07/2027, 01/08/2027 e 01/01/2028. Diferentes aportes podem ter condições comerciais distintas.",
-  },
-  {
-    title: "6. BV e benefícios",
-    body: "O investimento acumulado desbloqueia benefícios de inteligência, capacitação e novos negócios, além de patamares progressivos de BV, conforme regras comerciais vigentes.",
-  },
-  {
-    title: "7. Privacidade",
-    body: "Os dados informados são tratados para a gestão da adesão e do relacionamento comercial, conforme a Política de Privacidade da Retize e a legislação aplicável (LGPD).",
-  },
-  {
-    title: "8. Contato",
-    body: "Dúvidas sobre estes termos podem ser enviadas para contato@retize.com.br.",
-  },
-]
 
 const FUNNEL = "plano_adesao"
 const STEP_NAMES: Record<number, string> = {
@@ -90,21 +56,6 @@ function Field({
         }`}
       />
     </label>
-  )
-}
-
-function TermsBody() {
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="text-[14px] font-bold text-[#4700d1]">TERMOS DO PROGRAMA</p>
-      {TERMS_SECTIONS.map((section) => (
-        <div key={section.title} className="flex flex-col gap-1">
-          <p className="text-[15px] font-bold text-[#151226]">{section.title}</p>
-          <p className="text-[14px] leading-[1.4] text-[#54505f]">{section.body}</p>
-        </div>
-      ))}
-      <p className="text-[13px] font-semibold text-[#4700d1]">Role até o final para habilitar o aceite.</p>
-    </div>
   )
 }
 
