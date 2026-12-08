@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server"
+import { randomUUID } from "node:crypto"
 import { Resend } from "resend"
 import { z } from "zod"
 import { FieldValue } from "firebase-admin/firestore"
 import { PLANO_OWNER_ID, PLANO_STAGE_ID, TERMS_VERSION } from "@/lib/plano/config"
+import { computeTermsHash } from "@/lib/plano/terms"
 import { PLANO_NOTIFY_EMAIL, renderNotificationEmail } from "@/lib/plano/notify"
 import { getDb } from "@/lib/firebase"
 import { upsertAgencyRow } from "@/lib/plano/sheets-server"
@@ -26,10 +28,22 @@ const schema = z.object({
   cargo: z.string().optional().default(""),
   telefone: z.string().optional().default(""),
   acceptTerms: z.boolean(),
+  fingerprint: z.string().max(128).optional().default(""),
 })
 
 function formatCnpj(digits: string): string {
   return digits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5")
+}
+
+function clientMeta(request: Request) {
+  const h = request.headers
+  const xff = h.get("x-forwarded-for") ?? ""
+  const ip = (xff.split(",")[0] || h.get("cf-connecting-ip") || h.get("x-real-ip") || "").trim()
+  return {
+    ip,
+    userAgent: h.get("user-agent") ?? "",
+    acceptLanguage: h.get("accept-language") ?? "",
+  }
 }
 
 export async function POST(request: Request) {
@@ -82,6 +96,8 @@ export async function POST(request: Request) {
 
     const nowIso = new Date().toISOString()
     const cnpjLabel = formatCnpj(cnpj)
+    const meta = clientMeta(request)
+    const acceptanceId = randomUUID()
 
     // Firestore = fonte da verdade
     try {
@@ -107,6 +123,14 @@ export async function POST(request: Request) {
         cargo: data.cargo || "",
         telefone: data.telefone || "",
         termsVersion: TERMS_VERSION,
+        termsHash: computeTermsHash(TERMS_VERSION),
+        acceptanceId,
+        acceptTerms: true,
+        fingerprint: data.fingerprint || "",
+        ip: meta.ip,
+        userAgent: meta.userAgent,
+        acceptLanguage: meta.acceptLanguage,
+        acceptedAtIso: nowIso,
         acceptedAt: FieldValue.serverTimestamp(),
         dealId: deal.id,
       })

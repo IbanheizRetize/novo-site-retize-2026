@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { Toaster, toast } from "sonner"
 import { ConsultantsLink } from "@/components/plano-de-jogo/consultants-link"
 import { maskCnpj, maskPhone, onlyDigits } from "@/lib/plano/masks"
+import { deviceFingerprint } from "@/lib/plano/fingerprint"
 
 const TERMS_SECTIONS: Array<{ title: string; body: string }> = [
   {
@@ -182,6 +183,7 @@ export function PlanoFlow() {
     }
     setLoading(true)
     try {
+      const fingerprint = await deviceFingerprint()
       const payload = {
         cnpj: onlyDigits(cnpj),
         razaoSocial: found ? agencyName || razaoSocial : razaoSocial,
@@ -192,6 +194,7 @@ export function PlanoFlow() {
         cargo,
         telefone: onlyDigits(telefone),
         acceptTerms: accepted,
+        fingerprint,
       }
       const res = await fetch("/api/plano/adesao", {
         method: "POST",
