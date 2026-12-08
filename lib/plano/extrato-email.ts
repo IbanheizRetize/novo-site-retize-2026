@@ -1,5 +1,5 @@
 import { CONSULTANTS_CALENDAR_URL } from "@/lib/plano/links"
-import { type ExtratoData, brl, compact, esc } from "@/lib/plano/extrato"
+import { type ExtratoData, type ExtratoMovement, brl, compact, esc } from "@/lib/plano/extrato"
 
 const TRACK = "#eeeaf4"
 const PURPLE = "#4700d1"
@@ -47,6 +47,23 @@ function barRow(label: string, barHtml: string, value: string): string {
       <td style="vertical-align:middle;">${barHtml}</td>
       <td width="72" align="right" style="font-size:12px;font-weight:600;color:#141123;vertical-align:middle;">${esc(value)}</td>
     </tr></table>`
+}
+
+function movementRows(movements: ExtratoMovement[]): string {
+  return movements
+    .map(
+      (m) => `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>
+      <td style="padding:8px 0;border-bottom:1px solid #efeaf6;">
+        <p style="margin:0;font-size:12px;font-weight:600;color:#141123;">${esc(m.title)}</p>
+        <p style="margin:1px 0 0;font-size:11px;color:#625d70;">${esc(m.detail)}</p>
+      </td>
+      <td width="86" align="right" style="padding:8px 0;border-bottom:1px solid #efeaf6;font-size:12px;font-weight:700;color:#141123;white-space:nowrap;">${
+        m.amount >= 0 ? "+" : "−"
+      } ${brl(Math.abs(m.amount))}</td>
+    </tr></table>`,
+    )
+    .join("")
 }
 
 export function renderExtratoEmail(data: ExtratoData): string {
@@ -121,24 +138,16 @@ export function renderExtratoEmail(data: ExtratoData): string {
           </tr></table>
           ${campaignsHtml}
           ${channelBars ? `<div style="margin-top:10px;">${channelBars}</div>` : ""}
+          ${
+            a.movements.length
+              ? `<div style="height:1px;background:#e5e0ed;margin:12px 0;"></div>
+            <p style="margin:0;font-size:12px;font-weight:700;color:#141123;">Movimentações</p>
+            <div style="margin-top:4px;">${movementRows(a.movements)}</div>`
+              : ""
+          }
         </td></tr>
       </table>`
     })
-    .join("")
-
-  const movementsHtml = data.movements
-    .map(
-      (m) => `
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>
-        <td style="padding:10px 0;border-bottom:1px solid #e5e0ed;">
-          <p style="margin:0;font-size:13px;font-weight:600;color:#141123;">${esc(m.title)}</p>
-          <p style="margin:2px 0 0;font-size:11px;color:#625d70;">${esc(m.detail)}</p>
-        </td>
-        <td width="110" align="right" style="padding:10px 0;border-bottom:1px solid #e5e0ed;font-size:13px;font-weight:700;color:#141123;white-space:nowrap;">${
-          m.amount >= 0 ? "+" : "−"
-        } ${brl(Math.abs(m.amount))}</td>
-      </tr></table>`,
-    )
     .join("")
 
   const bvProgress = data.bv.nextThreshold
@@ -274,18 +283,9 @@ export function renderExtratoEmail(data: ExtratoData): string {
 
           <div style="height:1px;background:#e5e0ed;margin:20px 0;"></div>
 
-          ${sectionTitle("03 / MOVIMENTAÇÕES", "Histórico de créditos", "Aportes, bonificações e consumo no período.")}
-          <div style="margin-top:10px;">${movementsHtml}</div>
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;"><tr>
-            <td style="font-size:13px;font-weight:600;color:#141123;">Saldo final</td>
-            <td align="right" style="font-size:13px;font-weight:700;color:#141123;white-space:nowrap;">${brl(s.saldoTotal)}</td>
-          </tr></table>
-
-          <div style="height:1px;background:#e5e0ed;margin:22px 0;"></div>
-
           <!-- 05 Vantagens -->
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="background:#f4f0fc;border-radius:8px;padding:18px 16px;">
-            ${sectionTitle("04 / VANTAGENS", "Seu investimento desbloqueia mais valor", `Aportes financeiros acumulados: ${brl(
+            ${sectionTitle("03 / VANTAGENS", "Seu investimento desbloqueia mais valor", `Aportes financeiros acumulados: ${brl(
               data.bv.accumulated,
             )}.`)}
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;"><tr>
@@ -320,7 +320,7 @@ export function renderExtratoEmail(data: ExtratoData): string {
 
           <!-- 06 Planejamento -->
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;border-collapse:collapse;"><tr><td style="background:#fff9e9;border:1px solid #e8d8a7;border-radius:6px;padding:16px 14px;">
-            <p style="margin:0;font-size:11px;font-weight:700;color:${PURPLE};letter-spacing:.04em;">05 / PLANEJAMENTO</p>
+            <p style="margin:0;font-size:11px;font-weight:700;color:${PURPLE};letter-spacing:.04em;">04 / PLANEJAMENTO</p>
             <p style="margin:6px 0 0;font-size:22px;font-weight:700;color:#141123;">Aproveite seus créditos dentro do prazo</p>
             ${alertsHtml}
             <p style="margin:10px 0 0;font-size:11px;color:#625d70;">Projeção ilustrativa, sujeita a movimentações futuras. Consulte seus termos de adesão.</p>

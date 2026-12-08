@@ -23,6 +23,7 @@ export interface ExtratoAdvertiser {
   campaigns: ExtratoCampaign[]
   channelText: string
   channelEntries: Array<{ name: string; consumed: number; impacts: number }>
+  movements: ExtratoMovement[]
 }
 
 export interface ExtratoMonthly {
@@ -127,6 +128,38 @@ function splitChannels(value: unknown): string[] {
     .split(/[,;•]/)
     .map((s) => s.trim())
     .filter(Boolean)
+}
+
+function buildMovements(
+  ads: Array<Record<string, unknown>>,
+  cs: ExtratoCampaign[],
+  includeAdvertiser: boolean,
+): ExtratoMovement[] {
+  const movements: ExtratoMovement[] = []
+  const dateLabel = (d: Date | null) =>
+    d ? `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}` : "—"
+
+  for (const a of ads) {
+    const d = toDate(a.Data)
+    const advertiser = String(a.Anunciante ?? "Anunciante")
+    movements.push({
+      date: d ? d.toISOString() : "",
+      title: includeAdvertiser ? `${dateLabel(d)} · ${advertiser}` : dateLabel(d),
+      detail: `Aporte ${brl(num(a.ValorFinanceiro))} + bônus ${brl(num(a.CreditosBonus))}`,
+      amount: num(a.ValorFinanceiro) + num(a.CreditosBonus),
+    })
+  }
+  for (const c of cs) {
+    const d = toDate(c.period.split(" – ")[0])
+    movements.push({
+      date: d ? d.toISOString() : "",
+      title: includeAdvertiser ? `${dateLabel(d)} · ${c.advertiser}` : dateLabel(d),
+      detail: `Consumo: ${brl(c.consumedFinancial)} financeiro + ${brl(c.consumedBonus)} bônus`,
+      amount: -(c.consumedFinancial + c.consumedBonus),
+    })
+  }
+  movements.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+  return movements
 }
 
 export function buildExtrato(input: {
@@ -269,32 +302,12 @@ export function buildExtrato(input: {
       campaigns: cs,
       channelText,
       channelEntries,
+      movements: buildMovements(ads, cs, false),
     }
   })
 
-  // Movimentações
-  const movements: ExtratoMovement[] = []
-  for (const a of aportes) {
-    const d = toDate(a.Data)
-    movements.push({
-      date: d ? d.toISOString() : "",
-      title: `${d ? `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}` : "—"} · ${String(
-        a.Anunciante ?? "Anunciante",
-      )}`,
-      detail: `Aporte ${brl(num(a.ValorFinanceiro))} + bônus ${brl(num(a.CreditosBonus))}`,
-      amount: num(a.ValorFinanceiro) + num(a.CreditosBonus),
-    })
-  }
-  for (const c of campaigns) {
-    const d = toDate(c.period.split(" – ")[0])
-    movements.push({
-      date: d ? d.toISOString() : "",
-      title: `${d ? `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}` : "—"} · ${c.advertiser}`,
-      detail: `Consumo: ${brl(c.consumedFinancial)} financeiro + ${brl(c.consumedBonus)} bônus`,
-      amount: -(c.consumedFinancial + c.consumedBonus),
-    })
-  }
-  movements.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+  // Movimentações (global)
+  const movements = buildMovements(aportes, campaigns, true)
 
   // BV e benefícios
   const accumulated = aportesFinancial
