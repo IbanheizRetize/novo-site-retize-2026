@@ -31,13 +31,13 @@ export function ConversionSection() {
           </a>
           <ConsultantsLink
             onClick={() => trackCtaClick({ cta_id: "plano_conversion_consultants", cta_text: t("plano.conversion.cta.consultants") })}
-            className="text-[15px] font-semibold text-white lg:text-[16px]"
+            className="cursor-pointer text-[15px] font-semibold text-white underline-offset-4 hover:underline lg:text-[16px]"
           >
             {t("plano.conversion.cta.consultants")}
           </ConsultantsLink>
           <ParticipantLink
             onClick={() => trackCtaClick({ cta_id: "plano_conversion_member", cta_text: t("plano.conversion.cta.member") })}
-            className="text-[14px] font-medium text-[#cdbcf9]"
+            className="cursor-pointer text-[14px] font-medium text-[#cdbcf9] underline-offset-4 hover:underline"
           >
             {t("plano.conversion.cta.member")}
           </ParticipantLink>

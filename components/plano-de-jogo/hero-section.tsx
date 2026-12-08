@@ -64,13 +64,13 @@ export function HeroSection() {
             </a>
             <ParticipantLink
               onClick={() => trackCtaClick({ cta_id: "plano_hero_member", cta_text: t("plano.hero.cta.member") })}
-              className="text-[14px] font-semibold text-white lg:text-[13px]"
+              className="cursor-pointer text-[14px] font-semibold text-white underline-offset-4 hover:underline lg:text-[13px]"
             >
               {t("plano.hero.cta.member")}
             </ParticipantLink>
             <ConsultantsLink
               onClick={() => trackCtaClick({ cta_id: "plano_hero_consultants", cta_text: t("plano.hero.cta.consultants") })}
-              className="text-[14px] font-medium text-[#cdbcf9] lg:text-[13px] lg:text-white"
+              className="cursor-pointer text-[14px] font-medium text-[#cdbcf9] underline-offset-4 hover:underline lg:text-[13px] lg:text-white"
             >
               {t("plano.hero.cta.consultants")}
             </ConsultantsLink>
