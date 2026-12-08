@@ -18,9 +18,10 @@ export function Header() {
   const navItems = [
     { label: t("header.nav.organizations"), href: "/organizacoes-esportivas" },
     { label: t("header.nav.advertisers"), href: "/marcas-anunciantes" },
-    { label: t("header.nav.platform"), href: "#plataforma" },
-    { label: t("header.nav.clients"), href: "#clientes" },
-    { label: t("header.nav.contact"), href: "#contato" },
+    { label: t("header.nav.agencies"), href: "/para-agencias" },
+    { label: t("header.nav.platform"), href: "/#plataforma" },
+    { label: t("header.nav.clients"), href: "/#clientes" },
+    { label: t("header.nav.contact"), href: "/#contato" },
   ]
 
   useEffect(() => {
@@ -77,7 +78,7 @@ export function Header() {
             asChild
             className="rounded-full bg-[#4700d1] px-5 text-sm font-semibold text-[#ffffff] hover:bg-[#3a00a8]"
           >
-            <a href="#contato" onClick={() => trackCtaClick({ cta_id: "header_contact", cta_text: t("header.cta") })}>{t("header.cta")}</a>
+            <a href="/#contato" onClick={() => trackCtaClick({ cta_id: "header_contact", cta_text: t("header.cta") })}>{t("header.cta")}</a>
           </Button>
           <LanguageSelector variant={scrolled ? "dark" : "light"} />
         </nav>
@@ -123,7 +124,7 @@ export function Header() {
                   asChild
                   className="mt-2 w-full rounded-full bg-[#4700d1] text-[#ffffff] hover:bg-[#3a00a8]"
                 >
-                  <a href="#contato" onClick={() => { setMobileOpen(false); trackCtaClick({ cta_id: "header_contact_mobile", cta_text: t("header.cta") }) }}>
+                  <a href="/#contato" onClick={() => { setMobileOpen(false); trackCtaClick({ cta_id: "header_contact_mobile", cta_text: t("header.cta") }) }}>
                     {t("header.cta")}
                   </a>
                 </Button>

@@ -16,3 +16,19 @@ env:
     availability:
       - BUILD
       - RUNTIME
+  - variable: RD_CRM_TOKEN
+    secret: RD_CRM_TOKEN
+    availability:
+      - RUNTIME
+  - variable: JWT_SIGNING_SECRET
+    secret: JWT_SIGNING_SECRET
+    availability:
+      - RUNTIME
+  - variable: GOOGLE_SA_JSON
+    secret: GOOGLE_SA_JSON
+    availability:
+      - RUNTIME
+  - variable: PLANO_NOTIFY_EMAIL
+    value: growth@retize.com.br
+    availability:
+      - RUNTIME
