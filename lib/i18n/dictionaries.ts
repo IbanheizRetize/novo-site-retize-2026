@@ -588,7 +588,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
 
     // Plano de Jogo — Possibilidades de ativação
     "plano.activation.eyebrow": "POSSIBILIDADES DE ATIVAÇÃO",
-    "plano.activation.swipeHint": "Deslize para explorar as possibilidades →",
+    "plano.activation.swipeHint": "Deslize para explorar as possibilidades",
     "plano.activation.title1": "Grandes oportunidades de negócio",
     "plano.activation.title2": "começam com uma boa jogada.",
     "plano.activation.desc": "Da aquisição de ativos de patrocínio ao desenvolvimento de audiências exclusivas e à compra de mídia digital, descubra como os créditos do Plano de Jogo podem atender diferentes objetivos de negócio dos seus clientes.",
@@ -1195,7 +1195,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
 
     // Game Plan — Activation possibilities
     "plano.activation.eyebrow": "ACTIVATION POSSIBILITIES",
-    "plano.activation.swipeHint": "Swipe to explore the possibilities →",
+    "plano.activation.swipeHint": "Swipe to explore the possibilities",
     "plano.activation.title1": "Big business opportunities",
     "plano.activation.title2": "start with a good play.",
     "plano.activation.desc": "From acquiring sponsorship assets to building exclusive audiences and buying digital media, discover how Plan credits can meet different business objectives for your clients.",
@@ -1802,7 +1802,7 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
 
     // Plan de Juego — Posibilidades de activación
     "plano.activation.eyebrow": "POSIBILIDADES DE ACTIVACIÓN",
-    "plano.activation.swipeHint": "Desliza para explorar las posibilidades →",
+    "plano.activation.swipeHint": "Desliza para explorar las posibilidades",
     "plano.activation.title1": "Grandes oportunidades de negocio",
     "plano.activation.title2": "comienzan con una buena jugada.",
     "plano.activation.desc": "Desde la adquisición de activos de patrocinio hasta el desarrollo de audiencias exclusivas y la compra de medios digitales, descubra cómo los créditos del Plan de Juego pueden atender diferentes objetivos de negocio de sus clientes.",

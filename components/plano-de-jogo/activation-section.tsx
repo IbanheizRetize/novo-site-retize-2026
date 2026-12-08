@@ -31,7 +31,7 @@ export function ActivationSection() {
           {CARDS.map((card, i) => {
             const results = t(`plano.activation.${card.key}.results`).split("|")
             return (
-              <article key={card.key} className="flex w-[320px] shrink-0 snap-start flex-col gap-[18px] md:h-full md:w-auto">
+              <article key={card.key} className="flex w-[300px] shrink-0 snap-start flex-col gap-[18px] md:h-full md:w-auto">
                 <div className="flex flex-1 flex-col gap-[18px]">
                   <div className="relative aspect-[400/248] overflow-hidden rounded-[12px]">
                     <Image
@@ -69,7 +69,21 @@ export function ActivationSection() {
           })}
         </div>
 
-        <p className="text-[13px] font-semibold text-[#4700d1] md:hidden">{t("plano.activation.swipeHint")}</p>
+        <div className="flex items-center gap-1.5 md:hidden">
+          <p className="text-[13px] font-semibold text-[#4700d1]">{t("plano.activation.swipeHint")}</p>
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-4 animate-pulse text-[#4700d1]"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </div>
 
         <p className="text-[12px] leading-[1.4] text-[#777083]">{t("plano.activation.disclaimer")}</p>
       </div>
