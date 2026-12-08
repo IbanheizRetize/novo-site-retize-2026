@@ -18,6 +18,7 @@ export function BrandsHeader() {
   const navItems = [
     { label: "Home", href: "/" },
     { label: t("brands.header.orgs"), href: "/organizacoes-esportivas" },
+    { label: t("header.nav.agencies"), href: "/para-agencias" },
     { label: t("brands.header.audiences"), href: "#audiencias" },
     { label: t("brands.header.channels"), href: "#canais" },
     { label: t("brands.header.packages"), href: "#ativacao" },

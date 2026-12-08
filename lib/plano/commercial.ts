@@ -20,11 +20,12 @@ export function bvRateFor(accumulatedFinancial: number): number {
   return tier?.rate ?? 0.2
 }
 
-// Parâmetros da calculadora
+// Parâmetros da calculadora (atualizado: CPM de venda R$20 + imposto 6%)
 export const COMMISSION_RATE = 0.05 // comissão financeira (Plano de Jogo)
-export const CPM_SALE = 15 // CPM de venda
+export const CPM_SALE = 20 // CPM de venda
 export const CPM_TRANSFER = 5 // CPM de repasse aos clubes
 export const COMMERCIAL_CPM_FLOOR = 15 // piso comercial
+export const TAX_RATE = 0.06 // imposto sobre o aporte
 export const MIN_MARGIN = 0.35 // margem mínima
 export const LAUNCH_CASHBACK = 0.4 // bonificação de lançamento
 export const STANDARD_CASHBACK_MAX = 0.3 // teto comercial padrão

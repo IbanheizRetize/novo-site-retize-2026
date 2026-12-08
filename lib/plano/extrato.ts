@@ -22,6 +22,7 @@ export interface ExtratoAdvertiser {
   saldoTotal: number
   campaigns: ExtratoCampaign[]
   channelText: string
+  channelEntries: Array<{ name: string; consumed: number; impacts: number }>
 }
 
 export interface ExtratoMonthly {
@@ -243,14 +244,19 @@ export function buildExtrato(input: {
     const creditsBonus = ads.reduce((s, a) => s + num(a.CreditosBonus), 0)
     const cf = cs.reduce((s, c) => s + c.consumedFinancial, 0)
     const cb = cs.reduce((s, c) => s + c.consumedBonus, 0)
-    const chMap = new Map<string, number>()
+    const chMap = new Map<string, { consumed: number; impacts: number }>()
     for (const c of cs) {
-      for (const e of c.channelEntries) chMap.set(e.name, (chMap.get(e.name) ?? 0) + e.consumed)
+      for (const e of c.channelEntries) {
+        const cur = chMap.get(e.name) ?? { consumed: 0, impacts: 0 }
+        cur.consumed += e.consumed
+        cur.impacts += e.impacts
+        chMap.set(e.name, cur)
+      }
     }
-    const channelText = Array.from(chMap.entries())
-      .sort((a, b) => b[1] - a[1])
-      .map(([ch, v]) => `${ch} ${brl(v)}`)
-      .join(" · ")
+    const channelEntries = Array.from(chMap.entries())
+      .map(([ch, v]) => ({ name: ch, consumed: v.consumed, impacts: v.impacts }))
+      .sort((a, b) => b.consumed - a.consumed)
+    const channelText = channelEntries.map((e) => `${e.name} ${brl(e.consumed)}`).join(" · ")
     return {
       name,
       creditsFinancial,
@@ -262,6 +268,7 @@ export function buildExtrato(input: {
       saldoTotal: creditsFinancial + creditsBonus - cf - cb,
       campaigns: cs,
       channelText,
+      channelEntries,
     }
   })
 

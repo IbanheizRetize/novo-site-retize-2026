@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { SiteFooter } from "@/components/site-footer"
 import { HeroSection } from "@/components/plano-de-jogo/hero-section"
+import { ActivationSection } from "@/components/plano-de-jogo/activation-section"
 import { NetworkSection } from "@/components/plano-de-jogo/network-section"
 import { SportSection } from "@/components/plano-de-jogo/sport-section"
 import { CasesSection } from "@/components/plano-de-jogo/cases-section"
@@ -21,6 +22,7 @@ export default function ParaAgenciasPage() {
       <Header />
       <main>
         <HeroSection />
+        <ActivationSection />
         <NetworkSection />
         <SportSection />
         <CasesSection />

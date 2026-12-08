@@ -18,6 +18,7 @@ export function OrgHeader() {
   const navItems = [
     { label: "Home", href: "/" },
     { label: t("org.header.brands"), href: "/marcas-anunciantes" },
+    { label: t("header.nav.agencies"), href: "/para-agencias" },
     { label: t("org.header.useCases"), href: "#alavancas" },
     { label: t("org.header.platform"), href: "#plataforma" },
     { label: t("org.header.cases"), href: "#cases" },

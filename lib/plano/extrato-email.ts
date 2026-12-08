@@ -71,22 +71,6 @@ export function renderExtratoEmail(data: ExtratoData): string {
     .map((m) => barRow(m.label, stackBar([{ pct: (m.balance / maxBalance) * 100, color: PURPLE }]), brl(m.balance)))
     .join("")
 
-  const maxChannel = Math.max(1, ...data.channels.map((c) => c.consumed))
-  const channelsHtml = data.channels
-    .map(
-      (c) => `
-      <div style="margin-top:12px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-          <td style="font-size:13px;font-weight:600;color:#141123;">${esc(c.name)}</td>
-          <td align="right" style="font-size:12px;color:#625d70;white-space:nowrap;">${brl(c.consumed)} · ${compact(
-            c.impacts,
-          )}</td>
-        </tr></table>
-        ${stackBar([{ pct: (c.consumed / maxChannel) * 100, color: PURPLE }], 9)}
-      </div>`,
-    )
-    .join("")
-
   const advertisersHtml = data.advertisers
     .map((a) => {
       const campaignsHtml = a.campaigns
@@ -94,6 +78,21 @@ export function renderExtratoEmail(data: ExtratoData): string {
           (c) => `
           <p style="margin:10px 0 0;font-size:13px;font-weight:600;color:#141123;">${esc(c.name)}</p>
           <p style="margin:2px 0 0;font-size:12px;color:#625d70;">${esc(c.period)} · ${compact(c.impacts)} impactos</p>`,
+        )
+        .join("")
+      const maxCh = Math.max(1, ...a.channelEntries.map((e) => e.consumed))
+      const channelBars = a.channelEntries
+        .map(
+          (e) => `
+          <div style="margin-top:8px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="font-size:12px;font-weight:600;color:#141123;">${esc(e.name)}</td>
+              <td align="right" style="font-size:11px;color:#625d70;white-space:nowrap;">${brl(e.consumed)} · ${compact(
+                e.impacts,
+              )}</td>
+            </tr></table>
+            ${stackBar([{ pct: (e.consumed / maxCh) * 100, color: PURPLE }], 9)}
+          </div>`,
         )
         .join("")
       return `
@@ -121,13 +120,7 @@ export function renderExtratoEmail(data: ExtratoData): string {
             )}</td>
           </tr></table>
           ${campaignsHtml}
-          ${
-            a.channelText
-              ? `<p style="margin:10px 0 0;font-size:12px;color:#625d70;"><strong style="color:#141123;">Por canal:</strong> ${esc(
-                  a.channelText,
-                )}</p>`
-              : ""
-          }
+          ${channelBars ? `<div style="margin-top:10px;">${channelBars}</div>` : ""}
         </td></tr>
       </table>`
     })
@@ -276,18 +269,12 @@ export function renderExtratoEmail(data: ExtratoData): string {
 
           <div style="height:1px;background:#e5e0ed;margin:20px 0;"></div>
 
-          ${sectionTitle("02 / ATIVAÇÕES", "Onde os créditos foram utilizados", "Consumo por canal e impactos de mídia no período.")}
-          ${channelsHtml || '<p style="font-size:13px;color:#625d70;margin-top:10px;">Sem ativações registradas.</p>'}
-          <p style="margin:10px 0 0;font-size:11px;color:#625d70;">Impactos não representam pessoas únicas; soma das entregas reportadas.</p>
-
-          <div style="height:1px;background:#e5e0ed;margin:20px 0;"></div>
-
-          ${sectionTitle("03 / CARTEIRA", "Campanhas e saldos por anunciante", "Créditos são vinculados a cada anunciante; o total consolidado não constitui saldo transferível.")}
+          ${sectionTitle("02 / ONDE OS CRÉDITOS FORAM USADOS", "Gastos e saldos por anunciante", "Cada anunciante com seus canais e campanhas; o total consolidado não constitui saldo transferível.")}
           ${advertisersHtml || '<p style="font-size:13px;color:#625d70;margin-top:10px;">Sem anunciantes registrados.</p>'}
 
           <div style="height:1px;background:#e5e0ed;margin:20px 0;"></div>
 
-          ${sectionTitle("04 / MOVIMENTAÇÕES", "Histórico de créditos", "Aportes, bonificações e consumo no período.")}
+          ${sectionTitle("03 / MOVIMENTAÇÕES", "Histórico de créditos", "Aportes, bonificações e consumo no período.")}
           <div style="margin-top:10px;">${movementsHtml}</div>
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;"><tr>
             <td style="font-size:13px;font-weight:600;color:#141123;">Saldo final</td>
@@ -298,7 +285,7 @@ export function renderExtratoEmail(data: ExtratoData): string {
 
           <!-- 05 Vantagens -->
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="background:#f4f0fc;border-radius:8px;padding:18px 16px;">
-            ${sectionTitle("05 / VANTAGENS", "Seu investimento desbloqueia mais valor", `Aportes financeiros acumulados: ${brl(
+            ${sectionTitle("04 / VANTAGENS", "Seu investimento desbloqueia mais valor", `Aportes financeiros acumulados: ${brl(
               data.bv.accumulated,
             )}.`)}
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;"><tr>
@@ -333,7 +320,7 @@ export function renderExtratoEmail(data: ExtratoData): string {
 
           <!-- 06 Planejamento -->
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;border-collapse:collapse;"><tr><td style="background:#fff9e9;border:1px solid #e8d8a7;border-radius:6px;padding:16px 14px;">
-            <p style="margin:0;font-size:11px;font-weight:700;color:${PURPLE};letter-spacing:.04em;">06 / PLANEJAMENTO</p>
+            <p style="margin:0;font-size:11px;font-weight:700;color:${PURPLE};letter-spacing:.04em;">05 / PLANEJAMENTO</p>
             <p style="margin:6px 0 0;font-size:22px;font-weight:700;color:#141123;">Aproveite seus créditos dentro do prazo</p>
             ${alertsHtml}
             <p style="margin:10px 0 0;font-size:11px;color:#625d70;">Projeção ilustrativa, sujeita a movimentações futuras. Consulte seus termos de adesão.</p>
