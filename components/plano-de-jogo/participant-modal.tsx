@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 import { Toaster, toast } from "sonner"
 import { maskCnpj, onlyDigits } from "@/lib/plano/masks"
+import { trackExtratoOpen, trackExtratoSubmit } from "@/lib/gtag"
 
 function Modal({ onClose }: { onClose: () => void }) {
   const [mounted, setMounted] = useState(false)
@@ -42,13 +43,16 @@ function Modal({ onClose }: { onClose: () => void }) {
       const data = await res.json()
       if (!res.ok || !data.ok) {
         const code = data?.error
+        trackExtratoSubmit({ status: "error", error: String(code ?? "unknown") })
         if (code === "agency_not_found") toast.error("CNPJ não encontrado na nossa base de agências.")
         else if (code === "email_domain_mismatch") toast.error("O e-mail não corresponde ao domínio cadastrado da agência.")
         else toast.error("Algo deu errado. Tente novamente.")
         return
       }
+      trackExtratoSubmit({ status: "success" })
       setDone(true)
     } catch {
+      trackExtratoSubmit({ status: "error", error: "exception" })
       toast.error("Algo deu errado. Tente novamente.")
     } finally {
       setLoading(false)
@@ -153,6 +157,7 @@ export function ParticipantLink({
         type="button"
         className={className}
         onClick={() => {
+          trackExtratoOpen()
           onClick?.()
           setOpen(true)
         }}

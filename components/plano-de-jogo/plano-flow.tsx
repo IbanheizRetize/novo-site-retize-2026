@@ -1,11 +1,18 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Toaster, toast } from "sonner"
 import { ConsultantsLink } from "@/components/plano-de-jogo/consultants-link"
 import { maskCnpj, maskPhone, onlyDigits } from "@/lib/plano/masks"
 import { deviceFingerprint } from "@/lib/plano/fingerprint"
+import {
+  trackFunnelLookup,
+  trackFunnelStep,
+  trackFunnelSubmit,
+  trackFunnelTermsAccept,
+  trackFunnelTermsRead,
+} from "@/lib/gtag"
 
 const TERMS_SECTIONS: Array<{ title: string; body: string }> = [
   {
@@ -41,6 +48,15 @@ const TERMS_SECTIONS: Array<{ title: string; body: string }> = [
     body: "Dúvidas sobre estes termos podem ser enviadas para contato@retize.com.br.",
   },
 ]
+
+const FUNNEL = "plano_adesao"
+const STEP_NAMES: Record<number, string> = {
+  1: "email_cnpj",
+  2: "confirmar_vinculo",
+  3: "dados_agencia",
+  4: "termos",
+  5: "concluido",
+}
 
 function Field({
   label,
@@ -110,6 +126,19 @@ export function PlanoFlow() {
   const [termsRead, setTermsRead] = useState(false)
   const [accepted, setAccepted] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
+  const termsReadFired = useRef(false)
+
+  useEffect(() => {
+    trackFunnelStep({ funnel: FUNNEL, step, step_name: STEP_NAMES[step] ?? String(step) })
+  }, [step])
+
+  function markTermsRead() {
+    setTermsRead(true)
+    if (!termsReadFired.current) {
+      termsReadFired.current = true
+      trackFunnelTermsRead({ funnel: FUNNEL })
+    }
+  }
 
   function closeOrBack() {
     if (step === 1) router.push("/para-agencias")
@@ -135,6 +164,7 @@ export function PlanoFlow() {
       const data = await res.json()
       if (!res.ok || !data.ok) throw new Error()
       setFound(Boolean(data.found))
+      trackFunnelLookup({ funnel: FUNNEL, found: Boolean(data.found) })
       if (data.found) {
         if (data.agencyName) setAgencyName(data.agencyName)
         if (data.prefill) {
@@ -174,10 +204,12 @@ export function PlanoFlow() {
 
   async function handleConfirm() {
     if (!termsRead) {
+      trackFunnelSubmit({ funnel: FUNNEL, status: "blocked_terms_not_read" })
       toast.error("Leia os termos até o final.")
       return
     }
     if (!accepted) {
+      trackFunnelSubmit({ funnel: FUNNEL, status: "blocked_terms_not_accepted" })
       toast.error("É necessário aceitar os termos.")
       return
     }
@@ -203,8 +235,10 @@ export function PlanoFlow() {
       })
       const data = await res.json()
       if (!res.ok || !data.ok) throw new Error()
+      trackFunnelSubmit({ funnel: FUNNEL, status: "success" })
       setStep(5)
     } catch {
+      trackFunnelSubmit({ funnel: FUNNEL, status: "error" })
       toast.error("Algo deu errado. Tente novamente.")
     } finally {
       setLoading(false)
@@ -302,7 +336,7 @@ export function PlanoFlow() {
           <div
             onScroll={(e) => {
               const el = e.currentTarget
-              if (el.scrollTop + el.clientHeight >= el.scrollHeight - 8) setTermsRead(true)
+              if (el.scrollTop + el.clientHeight >= el.scrollHeight - 8) markTermsRead()
             }}
             className="h-[460px] max-h-[50vh] overflow-y-auto rounded-[12px] border border-[#e5e5e5] bg-[#f7f7f8] p-4"
           >
@@ -313,7 +347,10 @@ export function PlanoFlow() {
               type="checkbox"
               disabled={!termsRead}
               checked={accepted}
-              onChange={(e) => setAccepted(e.target.checked)}
+              onChange={(e) => {
+                setAccepted(e.target.checked)
+                trackFunnelTermsAccept({ funnel: FUNNEL, accepted: e.target.checked })
+              }}
               className="mt-0.5 h-[18px] w-[18px] rounded-[4px] border border-[#e5e5e5] accent-[#4700d1]"
             />
             <span>Li e aceito os termos e tenho poderes para representar a agência.</span>
@@ -362,7 +399,7 @@ export function PlanoFlow() {
             <div
               onScroll={(e) => {
                 const el = e.currentTarget
-                if (el.scrollTop + el.clientHeight >= el.scrollHeight - 8) setTermsRead(true)
+                if (el.scrollTop + el.clientHeight >= el.scrollHeight - 8) markTermsRead()
               }}
               className="overflow-y-auto"
             >

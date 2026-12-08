@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 import Image from "next/image"
 import { CONSULTANTS_CALENDAR_URL } from "@/lib/plano/links"
+import { trackConsultantsOpen, trackExternalLinkClick } from "@/lib/gtag"
 
 function Modal({ onClose }: { onClose: () => void }) {
   const [mounted, setMounted] = useState(false)
@@ -61,6 +62,7 @@ function Modal({ onClose }: { onClose: () => void }) {
           href={CONSULTANTS_CALENDAR_URL}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackExternalLinkClick({ link_url: CONSULTANTS_CALENDAR_URL, link_text: "Ver horários e agendar" })}
           className="mt-[18px] flex h-12 w-full items-center justify-center rounded-[24px] bg-[#4700d1] text-[14px] font-semibold text-white transition-colors hover:bg-[#3a00a8]"
         >
           Ver horários e agendar
@@ -94,6 +96,7 @@ export function ConsultantsLink({
         type="button"
         className={className}
         onClick={() => {
+          trackConsultantsOpen()
           onClick?.()
           setOpen(true)
         }}
