@@ -185,6 +185,8 @@ Combina `clsx` + `tailwind-merge` para evitar conflitos de classes Tailwind.
 
 A coleta é inicializada via `next/script` (strategy `afterInteractive`) no [app/layout.tsx](app/layout.tsx), garantindo que o script carregue em todas as páginas sem bloquear a renderização. A função auxiliar tipada em [lib/gtag.ts](lib/gtag.ts) centraliza todos os eventos.
 
+> 📊 Mapa completo de coleta (inclui intenção, scroll, seções, funil de adesão e extrato): [docs/analytics-ga.md](docs/analytics-ga.md).
+
 ### Pageviews
 
 Pageviews são coletados **automaticamente** pela chamada `gtag('config', 'G-8NX7K07YH0')` presente no layout raiz. Qualquer navegação entre rotas do App Router dispara um novo `page_view` sem código adicional.
@@ -325,7 +327,7 @@ import { trackContactFormSubmit } from '@/lib/gtag'
 trackContactFormSubmit({ form_id: 'contact_main' })
 ```
 
-Funções exportadas: `event`, `trackContactFormSubmit`, `trackGenerateLead`, `trackFileDownload`, `trackExternalLinkClick`, `trackVideoPlay`, `trackCarouselNavigate`, `trackLanguageChange`, `trackCtaClick`.
+Funções exportadas: `event`, `trackContactFormSubmit`, `trackGenerateLead`, `trackFileDownload`, `trackExternalLinkClick`, `trackVideoPlay`, `trackCarouselNavigate`, `trackLanguageChange`, `trackCtaClick`, `trackScrollDepth`, `trackSectionView`, `trackFunnelStep`, `trackFunnelLookup`, `trackFunnelTermsRead`, `trackFunnelTermsAccept`, `trackFunnelSubmit`, `trackExtratoOpen`, `trackExtratoSubmit`, `trackConsultantsOpen`.
 
 A função base `event()` é segura para SSR — retorna sem erro se `window.gtag` não estiver disponível.
 ## 📈 Google Analytics 4
@@ -333,6 +335,8 @@ A função base `event()` é segura para SSR — retorna sem erro se `window.gta
 **Measurement ID:** `G-8NX7K07YH0`
 
 A coleta é inicializada via `next/script` (strategy `afterInteractive`) no [app/layout.tsx](app/layout.tsx), garantindo que o script carregue em todas as páginas sem bloquear a renderização. A função auxiliar tipada em [lib/gtag.ts](lib/gtag.ts) centraliza todos os eventos.
+
+> 📊 Mapa completo de coleta (inclui intenção, scroll, seções, funil de adesão e extrato): [docs/analytics-ga.md](docs/analytics-ga.md).
 
 ### Pageviews
 
@@ -474,7 +478,7 @@ import { trackContactFormSubmit } from '@/lib/gtag'
 trackContactFormSubmit({ form_id: 'contact_main' })
 ```
 
-Funções exportadas: `event`, `trackContactFormSubmit`, `trackGenerateLead`, `trackFileDownload`, `trackExternalLinkClick`, `trackVideoPlay`, `trackCarouselNavigate`, `trackLanguageChange`, `trackCtaClick`.
+Funções exportadas: `event`, `trackContactFormSubmit`, `trackGenerateLead`, `trackFileDownload`, `trackExternalLinkClick`, `trackVideoPlay`, `trackCarouselNavigate`, `trackLanguageChange`, `trackCtaClick`, `trackScrollDepth`, `trackSectionView`, `trackFunnelStep`, `trackFunnelLookup`, `trackFunnelTermsRead`, `trackFunnelTermsAccept`, `trackFunnelSubmit`, `trackExtratoOpen`, `trackExtratoSubmit`, `trackConsultantsOpen`.
 
 A função base `event()` é segura para SSR — retorna sem erro se `window.gtag` não estiver disponível.
 ## �🛠️ Convenções de Desenvolvimento
