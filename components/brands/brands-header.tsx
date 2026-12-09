@@ -16,9 +16,9 @@ export function BrandsHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const navItems = [
-    { label: "Home", href: "/" },
-    { label: t("brands.header.orgs"), href: "/organizacoes-esportivas" },
-    { label: t("header.nav.agencies"), href: "/para-agencias" },
+    { label: t("header.nav.clubs"), href: "/organizacoes-esportivas" },
+    { label: t("header.nav.advertisersShort"), href: "/marcas-anunciantes" },
+    { label: t("header.nav.agenciesShort"), href: "/para-agencias" },
     { label: t("brands.header.audiences"), href: "#audiencias" },
     { label: t("brands.header.channels"), href: "#canais" },
     { label: t("brands.header.packages"), href: "#ativacao" },
@@ -73,7 +73,7 @@ export function BrandsHeader() {
           />
         </LocalizedLink>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Menu principal">
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Menu principal">
           {navItems.map((item) =>
             item.href.startsWith("#") ? (
               <button
@@ -113,7 +113,7 @@ export function BrandsHeader() {
           <LanguageSelector variant={scrolled ? "dark" : "light"} />
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <LanguageSelector variant={scrolled ? "dark" : "light"} />
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>

@@ -5,6 +5,9 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     // Header
     "header.nav.organizations": "Organizações Esportivas",
     "header.nav.advertisers": "Marcas Anunciantes",
+    "header.nav.clubs": "Clubes",
+    "header.nav.advertisersShort": "Anunciantes",
+    "header.nav.agenciesShort": "Agências",
     "header.nav.platform": "Plataforma",
     "header.nav.clients": "Clientes",
     "header.nav.contact": "Contato",
@@ -613,6 +616,9 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     // Header
     "header.nav.organizations": "Sports Organizations",
     "header.nav.advertisers": "Advertisers",
+    "header.nav.clubs": "Clubs",
+    "header.nav.advertisersShort": "Advertisers",
+    "header.nav.agenciesShort": "Agencies",
     "header.nav.platform": "Platform",
     "header.nav.clients": "Clients",
     "header.nav.contact": "Contact",
@@ -1221,6 +1227,9 @@ export const dictionaries: Record<Locale, Record<string, string>> = {
     // Header
     "header.nav.organizations": "Organizaciones Deportivas",
     "header.nav.advertisers": "Marcas Anunciantes",
+    "header.nav.clubs": "Clubes",
+    "header.nav.advertisersShort": "Anunciantes",
+    "header.nav.agenciesShort": "Agencias",
     "header.nav.platform": "Plataforma",
     "header.nav.clients": "Clientes",
     "header.nav.contact": "Contacto",
