@@ -8,6 +8,7 @@ import { TermsBody } from "@/components/plano-de-jogo/terms-body"
 import { maskCnpj, maskPhone, onlyDigits } from "@/lib/plano/masks"
 import { deviceFingerprint } from "@/lib/plano/fingerprint"
 import {
+  pushDataLayer,
   trackFunnelLookup,
   trackFunnelStep,
   trackFunnelSubmit,
@@ -187,6 +188,12 @@ export function PlanoFlow() {
       const data = await res.json()
       if (!res.ok || !data.ok) throw new Error()
       trackFunnelSubmit({ funnel: FUNNEL, status: "success" })
+      pushDataLayer({
+        event: "plano_de_jogo_submit",
+        plano_de_jogo_email: email,
+        plano_de_jogo_cnpj: onlyDigits(cnpj),
+        plano_de_jogo_agencia: found ? agencyName || razaoSocial : razaoSocial,
+      })
       setStep(5)
     } catch {
       trackFunnelSubmit({ funnel: FUNNEL, status: "error" })

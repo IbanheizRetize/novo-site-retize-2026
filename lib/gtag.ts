@@ -35,6 +35,15 @@ export function event(action: string, params?: Record<string, unknown>) {
   }
 }
 
+// ─── GTM dataLayer ───────────────────────────────────────────────────────────
+
+/** Push a plain object to the GTM dataLayer (feeds GTM Data Layer Variables/tags). */
+export function pushDataLayer(payload: Record<string, unknown>) {
+  if (typeof window === "undefined") return
+  const dl = (window.dataLayer = window.dataLayer || [])
+  dl.push(payload)
+}
+
 // ─── Typed event helpers ─────────────────────────────────────────────────────
 
 /** Contact form sent successfully. */
