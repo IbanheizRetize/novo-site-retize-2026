@@ -72,7 +72,7 @@ export function CasesSection() {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-[10px]">
+                <div className="flex flex-col gap-[10px] lg:min-h-[164px]">
                   <p className="text-[20px] font-bold leading-[1.2] text-[#171324] lg:text-[21px]">
                     {t(`plano.cases.${card.key}.challenge`)}
                   </p>
@@ -83,12 +83,12 @@ export function CasesSection() {
 
                 <div className="h-px w-full bg-[#ded9e8]" />
 
-                <div className="flex flex-col gap-[7px]">
+                <div className="flex flex-col gap-[7px] lg:min-h-[120px]">
                   <p className="text-[10px] font-bold text-[#716b7c]">{t("plano.cases.mediaStrategy")}</p>
                   <p className="text-[14px] leading-[1.4] text-[#4d4857]">{t(`plano.cases.${card.key}.strategy`)}</p>
                 </div>
 
-                <div className="bg-[#f0ebfb] px-[13px] py-3">
+                <div className="bg-[#f0ebfb] px-[13px] py-3 lg:min-h-[116px]">
                   <p className="text-[10px] font-bold text-[#4700d1]">{t("plano.cases.campaignHighlight")}</p>
                   <p className="mt-1 text-[13px] font-semibold leading-[1.4] text-[#34215c]">
                     {t(`plano.cases.${card.key}.evidence`)}

@@ -9,7 +9,7 @@ import { getOrganization } from "@/lib/rd-crm"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Retize | Plano de Jogo 2027 — Área da agência",
+  title: "Retize | Plano de Jogo 2027 | Área da agência",
   description: "Área da agência participante do Plano de Jogo 2027 da Retize.",
 }
 

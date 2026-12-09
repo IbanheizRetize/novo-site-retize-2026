@@ -3,7 +3,7 @@ import { Header } from "@/components/header"
 import { TermsBody } from "@/components/plano-de-jogo/terms-body"
 
 export const metadata: Metadata = {
-  title: "Retize | Termos de Adesão — Plano de Jogo 2027",
+  title: "Retize | Termos de Adesão | Plano de Jogo 2027",
   description: "Termos de adesão ao programa Plano de Jogo 2027 da Retize.",
 }
 

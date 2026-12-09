@@ -12,7 +12,7 @@ import { ConversionSection } from "@/components/plano-de-jogo/conversion-section
 import { ScrollTracker } from "@/components/analytics/scroll-tracker"
 
 export const metadata: Metadata = {
-  title: "Retize | Plano de Jogo 2027 — Para Agências",
+  title: "Retize | Plano de Jogo 2027 | Para Agências",
   description:
     "Programa Plano de Jogo 2027 da Retize para agências: antecipe investimentos, transforme orçamento de mídia em créditos e ative campanhas esportivas com condições comerciais exclusivas.",
 }
